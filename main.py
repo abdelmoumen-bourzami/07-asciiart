@@ -1,53 +1,87 @@
-#### Imports et définition des variables globales
+"""
+Module ASCII Art.
+
+Ce module fournit deux fonctions pour encoder une chaîne de caractères
+en une liste de tuples (caractère, occurrences consécutives) :
+- artcode_i : version itérative
+- artcode_r : version récursive
+
+Exemples :
+    >>> artcode_i("MMMMaaacXolloMM")
+    [('M', 4), ('a', 3), ('c', 1), ('X', 1), ('o', 1), ('l', 2), ('o', 1), ('M', 2)]
+
+    >>> artcode_r("MMMMaaacXolloMM")
+    [('M', 4), ('a', 3), ('c', 1), ('X', 1), ('o', 1), ('l', 2), ('o', 1), ('M', 2)]
+"""
+
+import sys
 
 # Mandatory for the recursive solution to work on large inputs
-import sys
 sys.setrecursionlimit(2000)
 
 
-#### Fonctions secondaires
-
-
-def artcode_i(s):
-    """retourne la liste de tuples encodant une chaîne de caractères passée en argument selon un algorithme itératif
+def artcode_i(s: str) -> list[tuple[str, int]]:
+    """Encode une chaîne en liste de tuples (itératif).
 
     Args:
         s (str): la chaîne de caractères à encoder
 
     Returns:
-        list: la liste des tuples (caractère, nombre d'occurences)
+        list[tuple[str, int]]: la liste des tuples (caractère, occurrences)
+
+    Exemples:
+        >>> artcode_i("aaabbc")
+        [('a', 3), ('b', 2), ('c', 1)]
+        >>> artcode_i("")
+        []
     """
-    
-    # votre code ici
+    if not s:
+        return []
 
-    return [ ]
+    chars = [s[0]]
+    occs = [1]
+
+    for i in range(1, len(s)):
+        if s[i] == s[i - 1]:
+            occs[-1] += 1
+        else:
+            chars.append(s[i])
+            occs.append(1)
+
+    return list(zip(chars, occs))
 
 
-def artcode_r(s):
-    """retourne la liste de tuples encodant une chaîne de caractères passée en argument selon un algorithme récursif
+def artcode_r(s: str) -> list[tuple[str, int]]:
+    """Encode une chaîne en liste de tuples (récursif).
 
     Args:
         s (str): la chaîne de caractères à encoder
 
     Returns:
-        list: la liste des tuples (caractère, nombre d'occurences)
+        list[tuple[str, int]]: la liste des tuples (caractère, occurrences)
+
+    Exemples:
+        >>> artcode_r("aaabbc")
+        [('a', 3), ('b', 2), ('c', 1)]
+        >>> artcode_r("")
+        []
     """
-    
-    # votre code ici
+    if not s:
+        return []
 
-    # cas de base
-    # recherche nombre de caractères identiques au premier
-    # appel récursif
+    i = 1
+    while i < len(s) and s[i] == s[0]:
+        i += 1
 
-    return []
-    
-
-#### Fonction principale
+    return [(s[0], i)] + artcode_r(s[i:])
 
 
-def main():
-    print(artcode_i('MMMMaaacXolloMM'))
-    print(artcode_r('MMMMaaacXolloMM'))
+def main() -> None:
+    """Point d'entrée principal : affiche des exemples d'encodage."""
+    example = "MMMMaaacXolloMM"
+    print("Itératif :", artcode_i(example))
+    print("Récursif :", artcode_r(example))
+
 
 if __name__ == "__main__":
     main()
